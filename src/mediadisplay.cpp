@@ -51,7 +51,8 @@ void MediaDisplay::save() {
 
 void MediaDisplay::onEditModeChange(bool editModeEnabled) {
     editModeEnabled = editModeEnabled;
-    ui->addFileButton->setVisible(!editModeEnabled);
+    ui->addFileButton->setHidden(editModeEnabled);
+    ui->fileNav->setHidden(editModeEnabled);
     if (editModeEnabled) {
         delete u_displayWidget;
         FileListWidget* fileList = new FileListWidget(ui->viewport);
@@ -59,10 +60,8 @@ void MediaDisplay::onEditModeChange(bool editModeEnabled) {
 
         u_displayWidget = fileList;
         ui->viewportLayout->insertWidget(0, u_displayWidget, 1);
-        ui->fileNav->hide();
         ui->openButton->setEnabled(false);
     } else {
-        ui->fileNav->show();
         ui->fileNav->setSelected(m_currentPage);
         showFile(m_currentPage);
     }

@@ -77,6 +77,10 @@ TagEditor #iconLabel {
     border: 1px solid transparent;
 }
 
+TagEditor #titleFrame {
+    border-bottom: 1px solid palette(mid);
+}
+
 TagEditor QLineEdit {
     border-width: 1px;
     border-style: solid;

@@ -13,7 +13,7 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,0,1,1,1,0">
+  <layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,1,1,1,0">
    <property name="sizeConstraint">
     <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
    </property>
@@ -48,15 +48,15 @@
        <number>0</number>
       </property>
       <property name="topMargin">
-       <number>0</number>
+       <number>6</number>
       </property>
       <property name="rightMargin">
        <number>0</number>
       </property>
       <property name="bottomMargin">
-       <number>0</number>
+       <number>6</number>
       </property>
-      <item>
+      <item alignment="Qt::AlignmentFlag::AlignVCenter">
        <widget class="QToolButton" name="iconButton">
         <property name="enabled">
          <bool>true</bool>
@@ -96,7 +96,7 @@
         </property>
        </widget>
       </item>
-      <item>
+      <item alignment="Qt::AlignmentFlag::AlignVCenter">
        <widget class="QLabel" name="iconLabel">
         <property name="sizePolicy">
          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
@@ -109,7 +109,7 @@
         </property>
        </widget>
       </item>
-      <item>
+      <item alignment="Qt::AlignmentFlag::AlignVCenter">
        <widget class="QLineEdit" name="tagLabelEdit">
         <property name="enabled">
          <bool>true</bool>
@@ -145,13 +145,6 @@
        </widget>
       </item>
      </layout>
-    </widget>
-   </item>
-   <item>
-    <widget class="Line" name="line">
-     <property name="orientation">
-      <enum>Qt::Orientation::Horizontal</enum>
-     </property>
     </widget>
    </item>
    <item>

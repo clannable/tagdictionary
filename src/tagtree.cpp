@@ -266,7 +266,7 @@ void TagTree::dragMoveEvent(QDragMoveEvent *event) {
 
 //! Updates the selected item in the tree view to match the newly-selected tag in cases where a tag is selected outside of this widget, like when double-clicking an item in a sub-list.
 void TagTree::setCurrentTag(TagNode* tag) {
-    if (this->currentItem()->data(0, Qt::UserRole).toInt() != tag->id()) {
+    if (currentItem() && currentItem()->data(0, Qt::UserRole).toInt() != tag->id()) {
         if (tag->id() > 0) expandTreeTo(m_items[tag->id()]);
         setCurrentItem(m_items[tag->id()]);
     }

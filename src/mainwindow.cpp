@@ -57,7 +57,7 @@ MainWindow::MainWindow(QWidget *parent)
         m_jsonFilePath = "";
     }
     ui->a_save->setEnabled(!m_jsonFilePath.isEmpty());
-    ui->a_autosave->setEnabled(AUTOSAVE_ENABLED);
+    ui->a_autosave->setChecked(AUTOSAVE_ENABLED);
     ui->a_hideEmptyLists->setChecked(HIDE_EMPTY_LISTS);
 
     setupRecentFileList();

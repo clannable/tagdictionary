@@ -124,17 +124,15 @@ void TagEditor::onEditModeChange(bool editModeEnabled) {
     ));
     ui->editButton->setText(editModeEnabled ? "Cancel" : "Edit Tag");
 
+    ui->description->setHidden(editModeEnabled);
+    ui->descriptionEditor->setHidden(!editModeEnabled);
+    ui->iconLabel->setHidden(editModeEnabled);
+    ui->iconButton->setHidden(!editModeEnabled);
     if (editModeEnabled) {
-        ui->description->hide();
-        ui->descriptionEditor->show();
         ui->descriptionEditor->setText(QString::fromStdString(selectedTag->description()));
-
-        ui->iconButton->show();
         ui->iconButton->setIcon(QIcon(m_iconPath));
-        ui->iconLabel->hide();
 
         ui->listContainer->show();
-
         for(const auto &l : lists) {
             l->show();                      // Always show all sub-lists when in edit mode
             l->setLineVisible(true);
@@ -143,12 +141,8 @@ void TagEditor::onEditModeChange(bool editModeEnabled) {
     }
     else {
         // Hide input fields, show read-only widgets
-        ui->descriptionEditor->hide();
-        ui->description->show();
         ui->description->setMarkdown(QString::fromStdString(selectedTag->description()));
         ui->tagLabelEdit->setText(QString::fromStdString(selectedTag->key()));
-        ui->iconButton->hide();
-        ui->iconLabel->show();
         ui->iconLabel->setPixmap(QIcon(QString::fromStdString(selectedTag->icon())).pixmap(QSize(20,20)));
 
         u_relatedList->setValues(selectedTag->related());
@@ -241,12 +235,11 @@ void TagEditor::checkEmptyLists() {
         // If HIDE_EMPTY_LISTS is enabled, do not show any empty-sublists.
         int lastIndex = -1; // The index of the bottom-most visible list
         for (int i = 0; i < lists.count(); i++) {
-            if (lists[i]->empty()) lists[i]->hide();
-            else { lists[i]->show(); lastIndex = max(i, lastIndex); }
+            lists[i]->setHidden(lists[i]->empty());
+            if (!lists[i]->isHidden()) lastIndex = i;
         }
-        if (lastIndex == -1) ui->listContainer->hide(); // If no lists are visible, hide the containing widget.
-        else {
-            ui->listContainer->show();
+        ui->listContainer->setHidden(lastIndex == -1);
+        if (lastIndex != -1) {
             // Make the separating horizontal line in each list container widget visible except for the bottom-most visible list.
             // This effectively collapses the line of the last list into the bottom border of the scroll area.
             for (int j = 0; j < lists.count(); j++)
@@ -260,6 +253,6 @@ void TagEditor::checkEmptyLists() {
             lists[k]->show();
             lists[k]->setLineVisible(true);
         }
-        lists[lists.count()-1]->setLineVisible(false);
+        lists.last()->setLineVisible(false);
     }
 }
