@@ -19,6 +19,8 @@ public slots:
     void onEditModeChange(bool editModeEnabled);
     void setTag(TagNode* tag);
 
+protected:
+    virtual void mouseDoubleClickEvent(QMouseEvent* event) override;
 private:
     QLabel* u_relLabel;
     QLabel* u_iconLabel;

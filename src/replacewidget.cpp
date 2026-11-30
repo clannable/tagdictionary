@@ -16,19 +16,10 @@ ReplaceWidget::ReplaceWidget(QWidget *parent)
     setFrameShadow(QFrame::Plain);
     setFrameStyle(QFrame::StyledPanel);
 
-    // QVBoxLayout* vLayout = new QVBoxLayout();
-    // vLayout->setContentsMargins(0,0,0,0);
-    // vLayout->setSpacing(3);
-    // setLayout(vLayout);
-
-    // QFrame* f = new QFrame(this);
-    // f->setFrameStyle(QFrame::NoFrame);
-    // f->setFrameShadow(QFrame::Plain);
     QHBoxLayout* layout = new QHBoxLayout();
     layout->setContentsMargins(0,0,0,0);
     layout->setSpacing(3);
     setLayout(layout);
-    // f->setLayout(layout);
 
     u_options = new QComboBox();
     u_options->addItems({" ", "Replaces", "Requires"});
@@ -68,36 +59,30 @@ void ReplaceWidget::setTag(TagNode *tag) {
 }
 
 void ReplaceWidget::onEditModeChange(bool editModeEnabled) {
+    u_options->setVisible(editModeEnabled);
+    u_relLabel->setHidden(editModeEnabled);
     if (editModeEnabled) {
-        if (APP_STATE->selectedTag()->parent() && !APP_STATE->selectedTag()->parent()->isRoot()) show();
-        else hide();
-        u_options->show();
-        u_relLabel->hide();
+        setVisible((APP_STATE->selectedTag()->parent() && !APP_STATE->selectedTag()->parent()->isRoot()));
         setStyleSheet("");
-    } else {
+    } else
         setValue(APP_STATE->selectedTag()->parentRelation());
-        u_options->hide();
-        u_relLabel->show();
-    }
 }
 
 void ReplaceWidget::setValue(TagNode::ParentLink val) {
     u_options->setCurrentIndex(val);
+    setVisible(val != TagNode::None);
     switch (val) {
     case TagNode::None:
         u_relLabel->setText("");
         setStyleSheet("");
-        hide();
         break;
     case TagNode::Replace:
         u_relLabel->setText("Replaces");
         setStyleSheet(".ReplaceWidget { background-color: rgba(72, 116, 67, 125); }");
-        show();
         break;
     case TagNode::Require:
         u_relLabel->setText("Requires");
         setStyleSheet(".ReplaceWidget { background-color: rgba(154, 51, 51, 125); }");
-        show();
         break;
     }
 }
@@ -106,3 +91,8 @@ TagNode::ParentLink ReplaceWidget::value() {
     return static_cast<TagNode::ParentLink>(u_options->currentIndex());
 }
 
+void ReplaceWidget::mouseDoubleClickEvent(QMouseEvent* event) {
+    if (APP_STATE->editModeEnabled()) return;
+    if (APP_STATE->selectedTag()->parent() && !APP_STATE->selectedTag()->parent()->isRoot())
+        APP_STATE->setSelectedTag(APP_STATE->selectedTag()->parent());
+}
