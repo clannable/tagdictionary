@@ -262,6 +262,10 @@ void MainWindow::pushToRecent() {
 
     m_recentFiles.push_front(m_jsonFilePath);
 
+    QSettings settings("MyApp","Tag Viewer");
+    settings.setValue("data/recentFiles", m_recentFiles);
+    settings.setValue("data/lastOpened", m_jsonFilePath);
+
     setupRecentFileList();
 }
 

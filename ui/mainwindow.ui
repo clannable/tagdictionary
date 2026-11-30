@@ -512,6 +512,22 @@
     </hint>
    </hints>
   </connection>
+  <connection>
+   <sender>m_openRecent</sender>
+   <signal>triggered(QAction*)</signal>
+   <receiver>MainWindow</receiver>
+   <slot>openRecentFile(QAction*)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>62</x>
+     <y>23</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>599</x>
+     <y>324</y>
+    </hint>
+   </hints>
+  </connection>
  </connections>
  <slots>
   <slot>saveJson()</slot>
