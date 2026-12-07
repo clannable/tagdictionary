@@ -266,6 +266,9 @@
             <verstretch>0</verstretch>
            </sizepolicy>
           </property>
+          <property name="focusPolicy">
+           <enum>Qt::FocusPolicy::ClickFocus</enum>
+          </property>
           <property name="acceptDrops">
            <bool>true</bool>
           </property>

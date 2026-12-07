@@ -31,6 +31,7 @@ signals:
 protected:
     virtual void dragEnterEvent(QDragEnterEvent *event) override;
     virtual void dropEvent(QDropEvent *event) override;
+    virtual void keyPressEvent(QKeyEvent* event) override;
 
 private:
     Ui::MediaDisplay* ui;

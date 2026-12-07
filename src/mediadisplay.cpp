@@ -17,7 +17,9 @@ MediaDisplay::MediaDisplay(QWidget *parent)
     , ui(new Ui::MediaDisplay)
 {
     ui->setupUi(this);
-
+    ui->fileNav->setFocusProxy(this);
+    ui->viewport->setFocusProxy(this);
+    ui->pageButtons->setFocusProxy(this);
     connect(ui->openButton, &QToolButton::clicked, this, &MediaDisplay::openFile);
     connect(ui->addFileButton, &QToolButton::clicked, this, &MediaDisplay::addFile);
     connect(ui->fileNav, &FileNav::fileSelected, this, &MediaDisplay::setFile);
@@ -91,12 +93,14 @@ void MediaDisplay::showFile(int index) {
                 PixmapLabel* image = new PixmapLabel();
                 image->setFile(filePath);
                 u_displayWidget = image;
+                u_displayWidget->setFocusProxy(this);
             } else if (mimeType.startsWith("video")) {
                 m_isImage = false;
                 VideoPlayer* video = new VideoPlayer();
                 video->setVideo(filePath);
                 video->play();
                 u_displayWidget = video;
+                u_displayWidget->setFocusProxy(this);
             }
         } catch (...) {
             m_isImage = false;
@@ -113,6 +117,7 @@ void MediaDisplay::showFile(int index) {
 void MediaDisplay::setFile(int index) {
     showFile(index);
     ui->fileNav->setSelected(index);
+    setFocus();
 }
 
 void MediaDisplay::openFile() {
@@ -181,4 +186,12 @@ void MediaDisplay::dropEvent(QDropEvent *event) {
         filePath = filePath.slice(8);
     if (!filePath.isEmpty())
         insertFile(filePath);
+}
+
+void MediaDisplay::keyPressEvent(QKeyEvent* event) {
+    if (!hasFocus() || APP_STATE->editModeEnabled()) return;
+    if (event->key() == Qt::Key_Left && m_currentPage > 0)
+        setFile(m_currentPage-1);
+    else if (event->key() == Qt::Key_Right && APP_STATE->selectedTag() && m_currentPage < APP_STATE->selectedTag()->files().size()-1)
+        setFile(m_currentPage+1);
 }
