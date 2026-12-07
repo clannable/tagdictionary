@@ -140,9 +140,9 @@ void TagList::onEditModeChanged(bool editModeEnabled) {
     setDragEnabled(editModeEnabled);
     setDropIndicatorShown(editModeEnabled);
     setDragDropMode(editModeEnabled ? DragDropMode::DragDrop : DragDropMode::NoDragDrop);
-    setStyleSheet(editModeEnabled
-        ? "TagList { background-color: #eeeeee; border: 1px solid #777777; border-radius: 4px; }"
-        : "");
+    // setStyleSheet(editModeEnabled
+    //     ? "TagList { background-color: #eeeeee; border: 1px solid #777777; border-radius: 4px; }"
+    //     : "");
     if (editModeEnabled) {
         show();
         setFixedHeight(max(65, (21*(topLevelItemCount()+1))+2));
@@ -225,13 +225,14 @@ void TagList::dropEvent(QDropEvent *event) {
 
     insertTopLevelItem(index, item);
     setFixedHeight(max(65, (21*(topLevelItemCount()+1))+2));
-    if (dynamic_cast<TagList*>(event->source()))
+    if (dynamic_cast<TagList*>(event->source()) && event->dropAction() == Qt::MoveAction)
         dynamic_cast<TagList*>(event->source())->removeTag(id);
 }
 
 void TagList::dragEnterEvent(QDragEnterEvent *event) {
     if (event->source() == this) {
         QTreeWidget::dragEnterEvent(event);
+        event->setDropAction(Qt::MoveAction);
         return;
     }
     if (APP_STATE->editModeEnabled() && event->mimeData()->hasFormat("application/x-tag-id")) {
@@ -245,6 +246,7 @@ void TagList::dragEnterEvent(QDragEnterEvent *event) {
                 event->setDropAction(Qt::CopyAction);
                 event->acceptProposedAction();
             } else {
+
                 QTreeWidgetItemIterator it(this);
                 while (*it) {
                     if ((*it)->data(1, Qt::UserRole).toInt() == id) {
@@ -254,7 +256,10 @@ void TagList::dragEnterEvent(QDragEnterEvent *event) {
                     }
                     it++;
                 }
-                event->setDropAction(Qt::MoveAction);
+                if (event->modifiers() & Qt::ControlModifier)
+                    event->setDropAction(Qt::CopyAction);
+                else
+                    event->setDropAction(Qt::MoveAction);
                 event->acceptProposedAction();
             }
         }
